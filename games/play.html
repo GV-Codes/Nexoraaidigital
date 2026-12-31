@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Nexora game</title>
+<link rel="stylesheet" href="games.css"/>
+<style>html,body{height:100%;margin:0;background:#1b1424;font-family:Inter,system-ui,sans-serif}
+.top{display:flex;gap:10px;align-items:center;padding:8px 12px;color:#f4ece2}.top a,.top button{color:#ffd9a3;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:6px 12px;text-decoration:none;font-size:13px;cursor:pointer}
+#gbody{position:absolute;left:8px;right:8px;top:90px;bottom:8px;border-radius:16px;overflow:hidden;container-type:size}
+#st{color:#e9dfef;font-size:13px;padding:0 12px}</style></head>
+<body>
+<div class="top"><a href="play.html">All games</a><b id="t"></b><button id="n" type="button">New game</button></div><div id="st"></div><div id="gbody" class="gbody"></div>
+<script src="core.js"></script>
+<script>
+var id=(location.search.match(/g=(\w+)/)||[])[1],ids=['chess','crossword','tictactoe','solitaire','blocks','sudoku','connect4','memory'];
+if(!id){document.getElementById('gbody').innerHTML='<p style="padding:20px;color:#fff;line-height:2">'+ids.map(function(i){return '<a style="color:#ffd9a3;margin-right:14px" href="?g='+i+'">'+i+'</a>'}).join('')+'</p>';}
+else{document.getElementById('t').textContent=id;var s=document.createElement('script');s.src=id+'.js';s.onload=function(){
+var inst=window.NexoraGames.games[id](document.getElementById('gbody'),{status:function(h){document.getElementById('st').innerHTML=h},exit:function(){location.href='play.html'}});
+document.getElementById('n').onclick=function(){inst.reset()}};document.body.appendChild(s);}
+</script></body></html>

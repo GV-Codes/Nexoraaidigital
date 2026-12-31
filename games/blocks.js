@@ -1,1 +1,142 @@
-NexoraGames.add("blocks","<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<meta name=\"theme-color\" content=\"#171923\">\n<title>Blocks — Block Clear Puzzle</title>\n<style>\n:root{--gold:#d9bd83;--gold2:#f2dfb6;--cream:#f5eedf;--muted:#bcbab1;--panel:#242a39;--tile:#e2c58c;--tile2:#a98750;--glow:#f5dfad}\n*{box-sizing:border-box}\nbody{margin:0;min-height:100vh;padding:23px 13px 34px;color:var(--cream);font-family:Georgia,'Times New Roman',serif;background:radial-gradient(ellipse at 13% 10%,#4d4b59 0,transparent 35%),radial-gradient(ellipse at 90% 85%,#4c594b 0,transparent 33%),linear-gradient(135deg,#111520,#272d3a 55%,#171923)}\nbody:before{content:\"\";position:fixed;inset:0;pointer-events:none;opacity:.1;background-image:radial-gradient(#f5e8ca .8px,transparent .8px);background-size:15px 15px}\n.app{position:relative;max-width:760px;margin:auto}\nheader{text-align:center;margin-bottom:21px}\n.eyebrow{font:10px system-ui,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}\nh1{font-size:clamp(34px,5vw,51px);font-weight:400;letter-spacing:.09em;color:var(--gold2);margin:0;text-shadow:0 4px 20px #0008}\n.subtitle{font:12px system-ui,sans-serif;letter-spacing:.1em;color:#d1cec5;margin-top:8px}\n.shell{background:linear-gradient(145deg,#2b3141ed,#1b202bed);border:1px solid #a58d5d70;border-radius:20px;padding:clamp(13px,3vw,25px);box-shadow:0 24px 65px #0007,inset 0 1px #fff1;backdrop-filter:blur(10px)}\n.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}\n.stats{display:flex;gap:8px;flex-wrap:wrap}\n.stat{min-width:82px;text-align:center;background:#151923;border:1px solid #ffffff16;border-radius:9px;padding:7px 11px}\n.stat span{display:block;font:9px system-ui,sans-serif;letter-spacing:.13em;color:var(--muted)}\n.stat strong{display:block;font:16px system-ui,sans-serif;color:var(--gold2);margin-top:3px}\n.actions{display:flex;gap:8px;flex-wrap:wrap}\nbutton{font-family:system-ui,sans-serif;cursor:pointer}\n.action{border:1px solid #9d895c;background:linear-gradient(135deg,#514832,#2c3039);color:#f2e5c8;border-radius:8px;padding:9px 13px;font-size:11px;font-weight:650}\n.action:hover{filter:brightness(1.16)}.action.primary{background:linear-gradient(135deg,#e2c993,#a88750);color:#20232b;border-color:#f1d9a6}\n.progressline{height:4px;background:#111722;border-radius:9px;overflow:hidden;margin:0 0 15px}\n#progress{height:100%;width:0;background:linear-gradient(90deg,#a9b9a4,#e2c993);transition:width .2s}\n.board-wrap{max-width:540px;margin:0 auto;padding:11px;border-radius:15px;background:linear-gradient(135deg,#c6a96f,#665233 38%,#e0c58f 70%,#55452b);box-shadow:0 17px 35px #0007}\n#board{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;padding:8px;background:linear-gradient(145deg,#202a3b,#151d2c);border:2px solid #17202d;border-radius:9px;touch-action:manipulation}\n.cell{aspect-ratio:1;min-width:0;border-radius:4px;background:linear-gradient(145deg,#343d4e,#293141);box-shadow:inset 0 1px 2px #ffffff0b;transition:background .12s,transform .12s}\n.cell.filled{background:linear-gradient(145deg,#f0d9a7,#bd9659);box-shadow:inset 0 2px 3px #fff8,inset 0 -3px 4px #755a2d66,0 2px 4px #0005}\n.cell.preview{background:linear-gradient(145deg,#f8e9c7,#c5a46c);outline:1px solid #fff8}\n.cell.invalid{background:linear-gradient(145deg,#d98b7d,#9e4c4a);outline:1px solid #ffb3a5}\n.cell.clearing{animation:pop .22s ease-out}\n@keyframes pop{50%{transform:scale(.72);filter:brightness(1.7)}}\n.message{text-align:center;min-height:25px;margin:13px 0 8px;font:12px system-ui,sans-serif;color:#e4d7b8}\n.tray-title{text-align:center;font:10px system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:16px 0 11px}\n.tray{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:540px;margin:auto}\n.piece{min-height:100px;display:flex;align-items:center;justify-content:center;border:1px solid #ffffff16;border-radius:12px;background:#151b26;padding:10px;transition:border-color .15s,background .15s}\n.piece.selected{border-color:#e3c68e;background:#2d3441;box-shadow:0 0 0 1px #d9bd8355,0 0 18px #d9bd8320}\n.piece.used{opacity:.22;pointer-events:none}\n.shape{display:grid;gap:3px;touch-action:none;cursor:pointer}\n.mini{width:clamp(13px,3vw,19px);height:clamp(13px,3vw,19px);border-radius:3px;background:linear-gradient(145deg,#f0d9a7,#b78e51);box-shadow:inset 0 1px 2px #fff8,0 2px 3px #0005}\n.mini.empty{background:transparent;box-shadow:none}\n.instructions{max-width:540px;margin:14px auto 0;text-align:center;font:11px/1.6 system-ui,sans-serif;color:#c9c5b8}\nfooter{text-align:center;color:#aaa99f;font:10px system-ui,sans-serif;letter-spacing:.18em;margin-top:19px}\n.overlay{position:fixed;inset:0;background:#080d18d9;display:none;place-items:center;padding:20px;z-index:5}\n.overlay.show{display:grid}\n.modal{max-width:390px;width:100%;padding:29px;text-align:center;border:1px solid var(--gold);border-radius:17px;background:linear-gradient(145deg,#30384b,#191e2b);box-shadow:0 25px 80px #0009}\n.modal h2{font-weight:400;color:var(--gold2);font-size:30px;margin:0 0 8px}\n.modal p{font:13px/1.6 system-ui,sans-serif;color:#d2d0c5}\n@media(max-width:520px){body{padding:15px 7px}.shell{padding:10px}.board-wrap{padding:7px}#board{gap:3px;padding:5px}.cell{border-radius:3px}.topbar{justify-content:center}.stats,.actions{justify-content:center}.stat{min-width:73px}.piece{min-height:82px;padding:5px}.mini{width:clamp(11px,3.1vw,16px);height:clamp(11px,3.1vw,16px)}}\n</style>\n</head>\n<body>\n<main class=\"app\">\n<header><div class=\"eyebrow\">A calm mind. A clever move.</div><h1>Blocks</h1><div class=\"subtitle\">Place · Complete · Clear · Repeat</div></header>\n<section class=\"shell\">\n <div class=\"topbar\">\n  <div class=\"stats\">\n   <div class=\"stat\"><span>SCORE</span><strong id=\"score\">0</strong></div>\n   <div class=\"stat\"><span>BEST</span><strong id=\"best\">0</strong></div>\n   <div class=\"stat\"><span>LINES</span><strong id=\"lines\">0</strong></div>\n  </div>\n  <div class=\"actions\"><button class=\"action\" id=\"undo\">↶ Undo</button><button class=\"action primary\" id=\"new\">↻ New game</button></div>\n </div>\n <div class=\"progressline\"><div id=\"progress\"></div></div>\n <div class=\"board-wrap\"><div id=\"board\" aria-label=\"10 by 10 block puzzle board\"></div></div>\n <div class=\"message\" id=\"message\" aria-live=\"polite\">Choose a shape below, then tap a place on the board.</div>\n <div class=\"tray-title\">Choose your next shape</div>\n <div class=\"tray\" id=\"tray\"></div>\n <div class=\"instructions\">Place all three shapes to receive a fresh set. Complete a full row or column to clear it and earn points. The game ends when none of your remaining shapes can fit.</div>\n</section>\n<footer>GAMES · MAKE ROOM FOR A BRIGHT IDEA</footer>\n</main>\n<div class=\"overlay\" id=\"over\"><div class=\"modal\"><h2>Lovely run!</h2><p id=\"finalText\">No more shapes fit. Your score is ready for another challenge.</p><button class=\"action primary\" id=\"playAgain\">Play again</button></div></div>\n<script>\n(()=> {\n const N=10;\n const SHAPES=[\n  [[0,0]],[[0,0],[0,1]],[[0,0],[1,0]],[[0,0],[0,1],[0,2]],[[0,0],[1,0],[2,0]],\n  [[0,0],[0,1],[1,0],[1,1]],[[0,0],[0,1],[0,2],[1,1]],[[0,1],[1,0],[1,1],[1,2]],\n  [[0,0],[1,0],[2,0],[2,1]],[[0,0],[0,1],[1,1],[2,1]],\n  [[0,0],[1,0],[1,1],[2,1]],[[0,1],[1,0],[1,1],[2,0]],\n  [[0,0],[0,1],[0,2],[0,3]],[[0,0],[1,0],[2,0],[3,0]],\n  [[0,0],[0,1],[0,2],[1,0],[1,1],[1,2]],\n  [[0,0],[1,0],[2,0],[0,1],[1,1],[2,1]],\n  [[0,0],[0,1],[0,2],[1,0],[2,0]],\n  [[0,0],[0,1],[1,1],[1,2]],[[0,1],[0,2],[1,0],[1,1]]\n ];\n const $=id=>document.getElementById(id);\n let grid,score=0,best=Number(localStorage.getItem('nexoraBlocksBest')||0),lines=0,pieces=[],selected=-1,history=[],gameOver=false,previewCells=[];\n $('best').textContent=best;\n function snapshot(){return JSON.stringify({grid,score,lines,pieces,selected,gameOver});}\n function save(){history.push(snapshot());if(history.length>40)history.shift();}\n function restore(s){const x=JSON.parse(s);grid=x.grid;score=x.score;lines=x.lines;pieces=x.pieces;selected=x.selected;gameOver=x.gameOver;render();}\n function makeSet(){return Array.from({length:3},()=>SHAPES[Math.floor(Math.random()*SHAPES.length)].map(p=>p.slice()));}\n function start(){\n  grid=Array.from({length:N},()=>Array(N).fill(0));score=0;lines=0;pieces=makeSet();selected=-1;history=[];gameOver=false;$('over').classList.remove('show');$('message').textContent='Choose a shape below, then tap a place on the board.';render();\n }\n function dimensions(shape){return {h:Math.max(...shape.map(p=>p[0]))+1,w:Math.max(...shape.map(p=>p[1]))+1};}\n function canPlace(shape,r,c){return shape.every(([dr,dc])=>r+dr>=0&&r+dr<N&&c+dc>=0&&c+dc<N&&!grid[r+dr][c+dc]);}\n function render(){\n  const board=$('board');board.innerHTML='';\n  for(let r=0;r<N;r++)for(let c=0;c<N;c++){\n   const el=document.createElement('button');el.type='button';el.className='cell'+(grid[r][c]?' filled':'');el.setAttribute('aria-label',`Row ${r+1}, column ${c+1}${grid[r][c]?', filled':', empty'}`);\n   el.addEventListener('click',()=>placeAt(r,c));el.addEventListener('mouseenter',()=>preview(r,c));el.addEventListener('mouseleave',clearPreview);\n   board.appendChild(el);\n  }\n  const tray=$('tray');tray.innerHTML='';\n  pieces.forEach((shape,i)=>{\n   const box=document.createElement('button');box.type='button';box.className='piece'+(i===selected?' selected':'')+(!shape?' used':'');box.disabled=!shape||gameOver;\n   if(shape){const {h,w}=dimensions(shape),map=new Set(shape.map(([r,c])=>r+','+c)),el=document.createElement('span');el.className='shape';el.style.gridTemplateColumns=`repeat(${w},auto)`;el.style.gridTemplateRows=`repeat(${h},auto)`;\n    for(let r=0;r<h;r++)for(let c=0;c<w;c++){const m=document.createElement('i');m.className='mini'+(map.has(r+','+c)?'':' empty');el.appendChild(m);}box.appendChild(el);\n   }else box.textContent='✓';\n   box.addEventListener('click',()=>{selected=i;$('message').textContent='Shape selected. Tap an empty area on the board.';render();});tray.appendChild(box);\n  });\n  $('score').textContent=score;$('best').textContent=best;$('lines').textContent=lines;$('undo').disabled=!history.length||gameOver;\n  $('progress').style.width=Math.min(100,(pieces.filter(Boolean).length/3)*100)+'%';\n  if(!gameOver&&pieces.every(p=>!p)){pieces=makeSet();selected=-1;$('message').textContent='Great placement! Here are three new shapes.';render();}\n }\n function preview(r,c){\n  clearPreview();if(selected<0||!pieces[selected]||gameOver)return;\n  const valid=canPlace(pieces[selected],r,c),board=$('board');\n  for(const [dr,dc] of pieces[selected]){\n   const idx=(r+dr)*N+c+dc,el=board.children[idx];if(el){el.classList.add(valid?'preview':'invalid');previewCells.push(el);}\n  }\n }\n function clearPreview(){previewCells.forEach(el=>el.classList.remove('preview','invalid'));previewCells=[];}\n function placeAt(r,c){\n  if(selected<0||!pieces[selected]||gameOver){$('message').textContent='Select one of the shapes first.';return;}\n  const shape=pieces[selected];if(!canPlace(shape,r,c)){$('message').textContent='That shape does not fit there. Try another spot.';return;}\n  save();shape.forEach(([dr,dc])=>grid[r+dr][c+dc]=1);\n  score+=shape.length;pieces[selected]=null;selected=-1;\n  const fullRows=[],fullCols=[];\n  for(let rr=0;rr<N;rr++)if(grid[rr].every(Boolean))fullRows.push(rr);\n  for(let cc=0;cc<N;cc++)if(grid.every(row=>row[cc]))fullCols.push(cc);\n  const cleared=fullRows.length+fullCols.length;\n  if(cleared){\n   fullRows.forEach(rr=>grid[rr].fill(0));fullCols.forEach(cc=>{for(let rr=0;rr<N;rr++)grid[rr][cc]=0;});\n   score+=cleared*10+(cleared>1?(cleared-1)*cleared*5:0);lines+=cleared;\n   $('message').textContent=cleared+' line'+(cleared===1?'':'s')+' cleared! Beautifully done.';\n  }else $('message').textContent='Nice placement. Keep building your pattern.';\n  if(score>best){best=score;localStorage.setItem('nexoraBlocksBest',String(best));}\n  render();\n  if(!pieces.every(p=>!p)&&!hasAnyMove()){gameOver=true;render();$('finalText').textContent=`Final score: ${score}. You cleared ${lines} lines. Ready for another round?`;$('over').classList.add('show');}\n }\n function hasAnyMove(){return pieces.some(shape=>shape&&shape.some(()=>false)===false&&grid.some((row,r)=>row.some((_,c)=>canPlace(shape,r,c))));}\n $('undo').onclick=()=>{if(history.length&&!gameOver){restore(history.pop());$('message').textContent='Last move undone.';}};\n $('new').onclick=start;$('playAgain').onclick=start;\n start();\n})();\n</script>\n</body>\n</html>");
+(function () {
+  'use strict';
+  var NG = window.NexoraGames, el = NG.el, W = 10, H = 20, CS = 24;
+  var SHAPES = {
+    I: [[0,0,0,0],[1,1,1,1],[0,0,0,0],[0,0,0,0]],
+    O: [[1,1],[1,1]],
+    T: [[0,1,0],[1,1,1],[0,0,0]],
+    S: [[0,1,1],[1,1,0],[0,0,0]],
+    Z: [[1,1,0],[0,1,1],[0,0,0]],
+    J: [[1,0,0],[1,1,1],[0,0,0]],
+    L: [[0,0,1],[1,1,1],[0,0,0]]
+  };
+  var COLORS = { I: '#4dd8ff', O: '#ffd23f', T: '#b57bff', S: '#3ddc97', Z: '#ff5b6e', J: '#4f7bff', L: '#ff9f43' };
+  function rot(m) { var n = m.length, r = []; for (var y = 0; y < n; y++) { r.push([]); for (var x = 0; x < n; x++) { r[y][x] = m[n - 1 - x][y]; } } return r; }
+  function cell(ctx, x, y, color, size, alpha) {
+    ctx.globalAlpha = alpha || 1;
+    ctx.fillStyle = color; ctx.fillRect(x + 1, y + 1, size - 2, size - 2);
+    ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.fillRect(x + 1, y + 1, size - 2, 4);
+    ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.fillRect(x + 1, y + size - 5, size - 2, 4);
+    ctx.globalAlpha = 1;
+  }
+
+  NG.register('blocks', function (root, api) {
+    var wrap = el('div', 'gwrap blk'); root.appendChild(wrap);
+    var row = el('div', 'brow'), cv = el('canvas', 'bcanvas'), side = el('div', 'bside');
+    cv.width = W * CS; cv.height = H * CS;
+    var nx = el('canvas', 'bnext'); nx.width = nx.height = 4 * 20;
+    side.innerHTML = '<div class="box"><small>Score</small><b id="bsc">0</b></div><div class="box"><small>Lines</small><b id="bln">0</b></div><div class="box"><small>Level</small><b id="blv">1</b></div><div class="box"><small>Next</small></div>';
+    side.lastChild.appendChild(nx);
+    row.appendChild(cv); row.appendChild(side); wrap.appendChild(row);
+    var pad = el('div', 'bpad');
+    var defs = [['\u25C0', 'left', 'l'], ['\u21BB', 'rotate', 'r'], ['\u25B6', 'right', 'rt'], ['\u25BC', 'soft drop', 'd'], ['\u2913', 'hard drop', 'h']];
+    wrap.appendChild(pad);
+    var pb = el('button', 'gbtn', 'Pause'); pb.type = 'button'; wrap.appendChild(pb);
+    var ctx = cv.getContext('2d'), nctx = nx.getContext('2d');
+    var grid, cur, nextT, bag, score, lines, level, over, paused, raf, last, acc, hold = {};
+    function refill() { if (!bag || !bag.length) { bag = NG.shuffle(Object.keys(SHAPES)); } return bag.pop(); }
+    function spawn() {
+      var t = nextT || refill(); nextT = refill();
+      cur = { t: t, m: SHAPES[t].map(function (r) { return r.slice(); }), x: 0, y: 0 };
+      cur.x = Math.floor((W - cur.m.length) / 2); cur.y = t === 'I' ? -1 : 0;
+      if (hit(cur.m, cur.x, cur.y)) { over = true; api.status('Game over: score ' + score + '. Press New game.'); showOver(); }
+      drawNext();
+    }
+    function hit(m, px, py) {
+      for (var y = 0; y < m.length; y++) { for (var x = 0; x < m.length; x++) {
+        if (!m[y][x]) { continue; }
+        var gx = px + x, gy = py + y;
+        if (gx < 0 || gx >= W || gy >= H) { return true; }
+        if (gy >= 0 && grid[gy][gx]) { return true; }
+      } }
+      return false;
+    }
+    function lock() {
+      for (var y = 0; y < cur.m.length; y++) { for (var x = 0; x < cur.m.length; x++) {
+        if (cur.m[y][x] && cur.y + y >= 0) { grid[cur.y + y][cur.x + x] = cur.t; }
+      } }
+      var n = 0;
+      for (var r = H - 1; r >= 0; r--) { if (grid[r].every(Boolean)) { grid.splice(r, 1); n++; r++; } }
+      for (var k = 0; k < n; k++) { grid.unshift(new Array(W).fill('')); }
+      if (n) { lines += n; score += [0, 100, 300, 500, 800][n] * level; level = 1 + Math.floor(lines / 10); }
+      stats(); spawn();
+    }
+    function stats() { side.querySelector('#bsc').textContent = score; side.querySelector('#bln').textContent = lines; side.querySelector('#blv').textContent = level; }
+    function move(dx) { if (!cur || over || paused) { return; } if (!hit(cur.m, cur.x + dx, cur.y)) { cur.x += dx; draw(); } }
+    function rotate() {
+      if (over || paused) { return; }
+      var m = rot(cur.m), kicks = [0, -1, 1, -2, 2];
+      for (var i = 0; i < kicks.length; i++) { if (!hit(m, cur.x + kicks[i], cur.y)) { cur.m = m; cur.x += kicks[i]; draw(); return; } }
+    }
+    function down(user) {
+      if (over || paused) { return false; }
+      if (!hit(cur.m, cur.x, cur.y + 1)) { cur.y++; if (user) { score += 1; stats(); } draw(); return true; }
+      lock(); draw(); return false;
+    }
+    function hard() { if (over || paused) { return; } var n = 0; while (!hit(cur.m, cur.x, cur.y + 1)) { cur.y++; n++; } score += n * 2; lock(); draw(); }
+    function ghostY() { var y = cur.y; while (!hit(cur.m, cur.x, y + 1)) { y++; } return y; }
+    function draw() {
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      ctx.fillStyle = 'rgba(8,5,24,.85)'; ctx.fillRect(0, 0, cv.width, cv.height);
+      ctx.strokeStyle = 'rgba(255,255,255,.05)'; ctx.lineWidth = 1;
+      for (var i = 1; i < W; i++) { ctx.beginPath(); ctx.moveTo(i * CS, 0); ctx.lineTo(i * CS, cv.height); ctx.stroke(); }
+      for (var j = 1; j < H; j++) { ctx.beginPath(); ctx.moveTo(0, j * CS); ctx.lineTo(cv.width, j * CS); ctx.stroke(); }
+      for (var y = 0; y < H; y++) { for (var x = 0; x < W; x++) { if (grid[y][x]) { cell(ctx, x * CS, y * CS, COLORS[grid[y][x]], CS); } } }
+      if (cur && !over) {
+        var gy = ghostY();
+        for (var yy = 0; yy < cur.m.length; yy++) { for (var xx = 0; xx < cur.m.length; xx++) {
+          if (!cur.m[yy][xx]) { continue; }
+          cell(ctx, (cur.x + xx) * CS, (gy + yy) * CS, COLORS[cur.t], CS, 0.22);
+          if (cur.y + yy >= 0) { cell(ctx, (cur.x + xx) * CS, (cur.y + yy) * CS, COLORS[cur.t], CS); }
+        } }
+      }
+    }
+    function drawNext() {
+      nctx.clearRect(0, 0, 80, 80); var m = SHAPES[nextT], n = m.length, s = n === 4 ? 18 : 22, off = (80 - n * s) / 2;
+      for (var y = 0; y < n; y++) { for (var x = 0; x < n; x++) { if (m[y][x]) { cell(nctx, off + x * s, off + y * s - (n === 4 ? s / 2 : 0), COLORS[nextT], s); } } }
+    }
+    function showOver() {
+      var o = el('div', 'gover', '<div><h3>Game over</h3><p>Score ' + score + ' \u00B7 ' + lines + ' lines</p></div>');
+      var b = el('button', 'gbtn on', 'Play again'); b.type = 'button'; b.onclick = reset; o.firstChild.appendChild(b); root.appendChild(o);
+    }
+    function loop(t) {
+      raf = requestAnimationFrame(loop);
+      if (!last) { last = t; }
+      var dt = t - last; last = t;
+      if (over || paused) { return; }
+      acc += dt;
+      var speed = Math.max(90, 820 - (level - 1) * 70);
+      while (acc >= speed) { acc -= speed; down(false); if (over) { break; } }
+    }
+    function reset() {
+      var o = root.querySelector('.gover'); if (o) { o.remove(); }
+      grid = []; for (var y = 0; y < H; y++) { grid.push(new Array(W).fill('')); }
+      score = 0; lines = 0; level = 1; over = false; paused = false; acc = 0; last = 0; bag = null; nextT = null;
+      pb.textContent = 'Pause'; stats(); spawn(); draw();
+      api.status('Arrows to move, up to turn, space to drop');
+    }
+    pb.onclick = function () { if (over) { return; } paused = !paused; pb.textContent = paused ? 'Resume' : 'Pause'; api.status(paused ? 'Paused' : 'Arrows to move, up to turn, space to drop'); };
+    function act(k) { if (k === 'l') { move(-1); } else if (k === 'rt') { move(1); } else if (k === 'r') { rotate(); } else if (k === 'd') { down(true); } else if (k === 'h') { hard(); } }
+    defs.forEach(function (d) {
+      var b = el('button', '', d[0]); b.type = 'button'; b.setAttribute('aria-label', d[1]); pad.appendChild(b);
+      var rep = null, first = null;
+      function stop() { clearTimeout(first); clearInterval(rep); rep = first = null; }
+      b.addEventListener('pointerdown', function (e) {
+        e.preventDefault(); act(d[2]);
+        if (d[2] === 'l' || d[2] === 'rt' || d[2] === 'd') { first = setTimeout(function () { rep = setInterval(function () { act(d[2]); }, 70); }, 260); }
+      });
+      ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (ev) { b.addEventListener(ev, stop); });
+    });
+    function onKey(e) {
+      var k = e.key;
+      if (e.ctrlKey || e.metaKey || e.altKey) { return; }
+      if (k === 'ArrowLeft' || k === 'a') { act('l'); } else if (k === 'ArrowRight' || k === 'd') { act('rt'); }
+      else if (k === 'ArrowUp' || k === 'w') { act('r'); } else if (k === 'ArrowDown' || k === 's') { act('d'); }
+      else if (k === ' ') { act('h'); } else if (k === 'p' || k === 'P') { pb.onclick(); } else { return; }
+      e.preventDefault();
+    }
+    document.addEventListener('keydown', onKey);
+    reset(); raf = requestAnimationFrame(loop);
+    return { reset: reset, destroy: function () { cancelAnimationFrame(raf); document.removeEventListener('keydown', onKey); } };
+  });
+})();

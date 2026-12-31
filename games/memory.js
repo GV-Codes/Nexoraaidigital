@@ -1,1 +1,85 @@
-NexoraGames.add("memory","<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<meta name=\"theme-color\" content=\"#171923\">\n<title>Memory — Matching Puzzle</title>\n<style>\n:root{--gold:#d9bd83;--gold2:#f2dfb6;--cream:#f5eedf;--muted:#c4c0b6;--panel:#252b3b;--green:#a9b9a4;--rose:#d68d84}\n*{box-sizing:border-box}\nbody{margin:0;min-height:100vh;padding:24px 13px 36px;color:var(--cream);font-family:Georgia,'Times New Roman',serif;background:radial-gradient(ellipse at 12% 12%,#514b5a 0,transparent 35%),radial-gradient(ellipse at 88% 84%,#4c594b 0,transparent 33%),linear-gradient(135deg,#111520,#272d3a 55%,#171923)}\nbody:before{content:\"\";position:fixed;inset:0;pointer-events:none;opacity:.1;background-image:radial-gradient(#f5e8ca .8px,transparent .8px);background-size:15px 15px}\n.app{position:relative;max-width:780px;margin:auto}\nheader{text-align:center;margin-bottom:21px}\n.eyebrow{font:10px system-ui,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}\nh1{font-size:clamp(34px,5vw,51px);font-weight:400;letter-spacing:.09em;color:var(--gold2);margin:0;text-shadow:0 4px 20px #0008}\n.subtitle{font:12px system-ui,sans-serif;letter-spacing:.1em;color:#d1cec5;margin-top:8px}\n.shell{background:linear-gradient(145deg,#2b3141ed,#1b202bed);border:1px solid #a58d5d70;border-radius:20px;padding:clamp(14px,3vw,25px);box-shadow:0 24px 65px #0007,inset 0 1px #fff1;backdrop-filter:blur(10px)}\n.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:17px}\n.stats{display:flex;gap:8px;flex-wrap:wrap}\n.stat{min-width:78px;text-align:center;background:#151923;border:1px solid #ffffff16;border-radius:9px;padding:7px 10px}\n.stat span{display:block;font:9px system-ui,sans-serif;letter-spacing:.13em;color:var(--muted)}\n.stat strong{display:block;font:16px system-ui,sans-serif;color:var(--gold2);margin-top:3px}\n.actions{display:flex;gap:8px;flex-wrap:wrap}\nbutton,select{font-family:system-ui,sans-serif}\n.action{border:1px solid #9d895c;background:linear-gradient(135deg,#514832,#2c3039);color:#f2e5c8;border-radius:8px;padding:9px 13px;font-size:11px;font-weight:650;cursor:pointer}\n.action:hover{filter:brightness(1.16)}\n.action.primary{background:linear-gradient(135deg,#e2c993,#a88750);color:#20232b;border-color:#f1d9a6}\nselect{background:#151b26;color:#f2e5c8;border:1px solid #9d895c;border-radius:8px;padding:9px 11px;font-size:11px}\n.progress{height:5px;background:#111722;border-radius:9px;overflow:hidden;margin-bottom:15px}\n#progressBar{height:100%;width:0;background:linear-gradient(90deg,#a9b9a4,#e2c993);transition:width .25s}\n.status{text-align:center;min-height:25px;margin:5px 0 13px;font:12px system-ui,sans-serif;color:#e4d7b8}\n.board-wrap{max-width:560px;margin:auto;padding:11px;border-radius:15px;background:linear-gradient(135deg,#c6a96f,#665233 38%,#e0c58f 70%,#55452b);box-shadow:0 17px 35px #0007}\n#board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(7px,1.5vw,12px);padding:clamp(8px,1.8vw,13px);background:linear-gradient(145deg,#202a3b,#151d2c);border:2px solid #17202d;border-radius:10px}\n#board.large{grid-template-columns:repeat(6,minmax(0,1fr))}\n.card{position:relative;aspect-ratio:1;border:1px solid #b99d68;border-radius:10px;background:linear-gradient(145deg,#485064,#252d40);color:var(--gold2);box-shadow:inset 0 1px #ffffff20,0 4px 8px #0004;cursor:pointer;display:grid;place-items:center;overflow:hidden;transition:transform .2s,background .2s,border-color .2s;transform-style:preserve-3d}\n.card:before{content:\"✦\";font-size:clamp(20px,4vw,34px);color:#d9bd83;text-shadow:0 0 14px #d9bd8355}\n.card:hover:not(.flipped):not(.matched){transform:translateY(-3px);filter:brightness(1.15)}\n.card.flipped,.card.matched{background:linear-gradient(145deg,#f7f0df,#dfd1b6);border-color:#f2dfb6;color:#28313a}\n.card.flipped:before,.card.matched:before{content:\"\"}\n.symbol{font-size:clamp(25px,5vw,43px);line-height:1;filter:drop-shadow(0 2px 2px #0002)}\n#board.large .symbol{font-size:clamp(19px,3.7vw,33px)}\n.card.matched{background:linear-gradient(145deg,#e8eadc,#c6d0bd);border-color:#c4d1b9;cursor:default;animation:match .28s ease}\n@keyframes match{50%{transform:scale(1.06)}}\n.card:focus-visible{outline:3px solid #fff0b9;outline-offset:3px}\n.bottom-note{text-align:center;font:11px/1.6 system-ui,sans-serif;color:#c9c5b8;margin:15px auto 0;max-width:520px}\nfooter{text-align:center;color:#aaa99f;font:10px system-ui,sans-serif;letter-spacing:.18em;margin-top:19px}\n.overlay{position:fixed;inset:0;background:#080d18dc;display:none;place-items:center;padding:20px;z-index:5}\n.overlay.show{display:grid}\n.modal{max-width:390px;width:100%;padding:29px;text-align:center;border:1px solid var(--gold);border-radius:17px;background:linear-gradient(145deg,#30384b,#191e2b);box-shadow:0 25px 80px #0009}\n.modal h2{font-weight:400;color:var(--gold2);font-size:30px;margin:0 0 8px}\n.modal p{font:13px/1.7 system-ui,sans-serif;color:#d2d0c5}\n@media(max-width:560px){body{padding:15px 7px}.shell{padding:11px}.toolbar{justify-content:center}.stats,.actions{justify-content:center}.stat{min-width:69px}.board-wrap{padding:7px}#board{gap:6px;padding:6px}.card{border-radius:7px}#board.large{gap:4px;padding:5px}}\n</style>\n</head>\n<body>\n<main class=\"app\">\n<header>\n <div class=\"eyebrow\">A quiet challenge for a curious mind</div>\n <h1>Memory</h1>\n <div class=\"subtitle\">Turn a card · Find its twin · Remember the moment</div>\n</header>\n<section class=\"shell\">\n <div class=\"toolbar\">\n  <div class=\"stats\">\n   <div class=\"stat\"><span>MOVES</span><strong id=\"moves\">0</strong></div>\n   <div class=\"stat\"><span>PAIRS</span><strong id=\"pairs\">0 / 8</strong></div>\n   <div class=\"stat\"><span>TIME</span><strong id=\"timer\">00:00</strong></div>\n   <div class=\"stat\"><span>BEST</span><strong id=\"best\">—</strong></div>\n  </div>\n  <div class=\"actions\">\n   <select id=\"difficulty\" aria-label=\"Choose difficulty\">\n    <option value=\"easy\">Gentle · 4 × 4</option>\n    <option value=\"hard\">Grand · 6 × 6</option>\n   </select>\n   <button class=\"action primary\" id=\"restart\">↻ Restart</button>\n  </div>\n </div>\n <div class=\"progress\"><div id=\"progressBar\"></div></div>\n <div class=\"status\" id=\"status\" aria-live=\"polite\">Find all matching pairs. Choose any card to begin.</div>\n <div class=\"board-wrap\"><div id=\"board\" aria-label=\"Memory matching cards\"></div></div>\n <div class=\"bottom-note\">Turn over two cards at a time. Match every pair using as few moves as you can. The cards will briefly reveal themselves when you start — take a good look!</div>\n</section>\n<footer>GAMES · EVERY DETAIL IS WORTH REMEMBERING</footer>\n</main>\n<div class=\"overlay\" id=\"win\">\n <div class=\"modal\">\n  <h2>Perfectly remembered!</h2>\n  <p id=\"winText\">You found every pair. Beautifully played.</p>\n  <button class=\"action primary\" id=\"playAgain\">Play another round</button>\n </div>\n</div>\n<script>\n(()=> {\n const symbols=['🌙','🌸','🦋','🍀','🌻','🍄','🪷','⭐','🍒','🐚','💎','🕊️','🍋','🪻','🌿','🎐','🧿','🪄'];\n const $=id=>document.getElementById(id);\n let deck=[],first=null,second=null,lock=false,moves=0,matched=0,seconds=0,timer=null,started=false,peekTimer=null;\n let bests=JSON.parse(localStorage.getItem('nexoraMemoryBests')||'{}');\n function timeString(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}\n function difficulty(){return $('difficulty').value;}\n function pairCount(){return difficulty()==='easy'?8:18;}\n function bestKey(){return difficulty();}\n function updateStats(){\n  $('moves').textContent=moves;\n  $('pairs').textContent=matched+' / '+pairCount();\n  $('timer').textContent=timeString(seconds);\n  const b=bests[bestKey()];\n  $('best').textContent=b?b.moves+' moves':'—';\n  $('progressBar').style.width=(matched/pairCount()*100)+'%';\n }\n function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}\n function startClock(){\n  if(timer)clearInterval(timer);\n  timer=setInterval(()=>{if(started&&!lock){seconds++;$('timer').textContent=timeString(seconds);}},1000);\n }\n function startGame(){\n  if(timer)clearInterval(timer);if(peekTimer)clearTimeout(peekTimer);\n  const count=pairCount(),chosen=shuffle(symbols.slice()).slice(0,count);\n  deck=shuffle([...chosen,...chosen].map((symbol,index)=>({id:index,symbol,matched:false,shown:false})));\n  first=null;second=null;lock=true;moves=0;matched=0;seconds=0;started=false;\n  $('status').textContent='Memorize the cards — they will turn over in a moment.';\n  $('board').classList.toggle('large',count===18);\n  render();updateStats();\n  // Brief preview gives players a fair, welcoming start.\n  peekTimer=setTimeout(()=>{\n   deck.forEach(c=>c.shown=false);lock=false;render();\n   $('status').textContent='Your turn. Find the matching pairs!';\n   startClock();\n  },count===8?1800:2400);\n }\n function render(){\n  const board=$('board');board.innerHTML='';\n  deck.forEach((card,index)=>{\n   const btn=document.createElement('button');btn.type='button';\n   btn.className='card'+(card.shown?' flipped':'')+(card.matched?' matched':'');\n   btn.setAttribute('aria-label',card.matched||card.shown?`Card ${card.symbol}`:'Face-down card');\n   if(card.shown||card.matched){const span=document.createElement('span');span.className='symbol';span.textContent=card.symbol;btn.appendChild(span);}\n   btn.disabled=lock||card.matched||card.shown;\n   btn.addEventListener('click',()=>flip(index));\n   board.appendChild(btn);\n  });\n }\n function flip(index){\n  if(lock||deck[index].matched||deck[index].shown)return;\n  if(!started){started=true;}\n  deck[index].shown=true;\n  if(first===null){first=index;$('status').textContent='Now find its twin.';render();return;}\n  second=index;moves++;lock=true;render();updateStats();\n  if(deck[first].symbol===deck[second].symbol){\n   deck[first].matched=true;deck[second].matched=true;matched++;\n   first=null;second=null;lock=false;\n   $('status').textContent='A match! Your memory is warming up.';\n   render();updateStats();\n   if(matched===pairCount())finish();\n  }else{\n   $('status').textContent='Not a pair. Take another look.';\n   setTimeout(()=>{\n    deck[first].shown=false;deck[second].shown=false;\n    first=null;second=null;lock=false;render();\n    $('status').textContent='Try another pair.';\n   },850);\n  }\n }\n function finish(){\n  if(timer)clearInterval(timer);\n  const key=bestKey(),old=bests[key];\n  const isBest=!old||moves<old.moves||(moves===old.moves&&seconds<old.seconds);\n  if(isBest){bests[key]={moves,seconds};localStorage.setItem('nexoraMemoryBests',JSON.stringify(bests));}\n  updateStats();\n  $('winText').textContent=`You found all ${pairCount()} pairs in ${moves} moves and ${timeString(seconds)}.${isBest?' A new personal best!':''}`;\n  $('status').textContent='Every pair found — splendid work!';\n  setTimeout(()=>$('win').classList.add('show'),350);\n }\n $('restart').addEventListener('click',startGame);\n $('playAgain').addEventListener('click',()=>{$('win').classList.remove('show');startGame();});\n $('difficulty').addEventListener('change',startGame);\n document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('win').classList.remove('show');}});\n startGame();\n})();\n</script>\n</body>\n</html>");
+(function () {
+  'use strict';
+  var NG = window.NexoraGames, el = NG.el;
+  var FACES = ['\uD83E\uDD8A', '\uD83D\uDC3C', '\uD83E\uDD81', '\uD83D\uDC38', '\uD83D\uDC19', '\uD83E\uDD8B', '\uD83D\uDC22', '\uD83E\uDD84', '\uD83D\uDC27', '\uD83D\uDC1D'];
+  NG.register('memory', function (root, api) {
+    var wrap = el('div', 'gwrap mem'); root.appendChild(wrap);
+    var lv = NG.levels(['Easy', 'Medium', 'Hard'], 1);
+    var score = el('div', 'gscore'), grid = el('div', 'mgrid');
+    wrap.appendChild(lv.el); wrap.appendChild(score); wrap.appendChild(grid);
+    var deck, cards, open, turn, locked, pts, known, timers = [];
+    function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+    function drawScore() { score.innerHTML = '<span>You <b>' + pts.p + '</b></span><span>Computer <b>' + pts.c + '</b></span>'; }
+    function reset() {
+      timers.forEach(clearTimeout); timers = [];
+      var faces = NG.shuffle(FACES.slice()).slice(0, 8);
+      deck = NG.shuffle(faces.concat(faces));
+      open = []; turn = 'p'; locked = false; pts = { p: 0, c: 0 }; known = {};
+      grid.innerHTML = ''; cards = [];
+      deck.forEach(function (f, i) {
+        var c = el('button', 'mcard', '<span class="in"><span class="b">?</span><span class="f">' + f + '</span></span>');
+        c.type = 'button'; c.setAttribute('aria-label', 'Card ' + (i + 1));
+        c.onclick = function () { if (turn === 'p') { flip(i); } };
+        cards.push(c); grid.appendChild(c);
+      });
+      drawScore(); api.status('Your turn: flip two cards');
+    }
+    function flip(i) {
+      if (locked || cards[i].classList.contains('up') || cards[i].classList.contains('done')) { return; }
+      cards[i].classList.add('up'); open.push(i); known[i] = deck[i];
+      if (open.length === 2) { locked = true; later(resolve, 800); }
+    }
+    function resolve() {
+      var a = open[0], b = open[1], who = turn;
+      if (deck[a] === deck[b]) {
+        [a, b].forEach(function (i) { cards[i].classList.remove('up'); cards[i].classList.add('done'); if (who === 'c') { cards[i].classList.add('cpu'); } delete known[i]; });
+        pts[who]++; drawScore();
+      } else {
+        cards[a].classList.remove('up'); cards[b].classList.remove('up');
+        turn = who === 'p' ? 'c' : 'p';
+      }
+      open = []; locked = false;
+      if (pts.p + pts.c === 8) { end(); return; }
+      if (turn === 'c') { api.status('Computer is playing\u2026'); later(cpuTurn, 600); }
+      else { api.status(who === 'p' ? '<b>Match!</b> Go again' : 'Your turn: flip two cards'); }
+    }
+    function end() {
+      turn = 'x';
+      api.status(pts.p > pts.c ? '<b>You win ' + pts.p + ' to ' + pts.c + '!</b>' : pts.p < pts.c ? 'Computer wins ' + pts.c + ' to ' + pts.p + '.' : 'A tie: ' + pts.p + ' each.');
+    }
+    function unseen() {
+      var r = [];
+      cards.forEach(function (c, i) { if (!c.classList.contains('done') && !c.classList.contains('up')) { r.push(i); } });
+      return r;
+    }
+    function cpuTurn() {
+      if (turn !== 'c') { return; }
+      var mem = [0.25, 0.65, 1][lv.get()], free = unseen(), i, j, first = -1, second = -1;
+      // a remembered pair?
+      var by = {};
+      Object.keys(known).forEach(function (k) { (by[known[k]] = by[known[k]] || []).push(+k); });
+      Object.keys(by).forEach(function (f) { if (by[f].length === 2 && first < 0 && Math.random() < mem) { first = by[f][0]; second = by[f][1]; } });
+      locked = false;
+      if (first < 0) {
+        first = free[NG.rand(free.length)];
+        flipCpu(first);
+        var match = -1;
+        Object.keys(known).forEach(function (k) { if (+k !== first && known[k] === deck[first] && Math.random() < mem) { match = +k; } });
+        later(function () {
+          if (match >= 0) { second = match; } else {
+            var rest = unseen().filter(function (x) { return x !== first; });
+            second = rest[NG.rand(rest.length)];
+          }
+          flipCpu(second); locked = true; later(resolve, 800);
+        }, 700);
+      } else {
+        flipCpu(first);
+        later(function () { flipCpu(second); locked = true; later(resolve, 800); }, 700);
+      }
+    }
+    function flipCpu(i) { cards[i].classList.add('up'); open.push(i); known[i] = deck[i]; }
+    lv.el.addEventListener('click', function () { setTimeout(reset, 0); });
+    reset();
+    return { reset: reset, destroy: function () { timers.forEach(clearTimeout); } };
+  });
+})();

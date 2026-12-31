@@ -1,1 +1,121 @@
-NexoraGames.add("connect4","<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<meta name=\"theme-color\" content=\"#171a29\">\n<title>Connect Four</title>\n<style>\n:root{--gold:#d9bd83;--gold-light:#f4e2bb;--cream:#f4eddf;--panel:#252b3b;--red:#df7770;--yellow:#e9c36f;--muted:#c1c0ba}\n*{box-sizing:border-box}\nbody{margin:0;min-height:100vh;padding:25px 14px 38px;color:var(--cream);font-family:Georgia,'Times New Roman',serif;background:radial-gradient(ellipse at 15% 15%,#514c5b 0,transparent 34%),radial-gradient(ellipse at 88% 82%,#4c594d 0,transparent 31%),linear-gradient(135deg,#121520,#252b39 55%,#171923)}\nbody:before{content:\"\";position:fixed;inset:0;pointer-events:none;opacity:.11;background-image:radial-gradient(#f5e8ca .8px,transparent .8px);background-size:15px 15px}\n.app{position:relative;max-width:920px;margin:auto}\nheader{text-align:center;margin-bottom:23px}\n.eyebrow{font:10px system-ui,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}\nh1{font-size:clamp(34px,5vw,52px);font-weight:400;letter-spacing:.08em;color:var(--gold-light);margin:0;text-shadow:0 4px 20px #0008}\n.subtitle{font:12px system-ui,sans-serif;letter-spacing:.1em;color:#d1cec5;margin-top:8px}\n.shell{background:linear-gradient(145deg,#2b3141ed,#1b202bed);border:1px solid #a58d5d70;border-radius:20px;padding:clamp(15px,3vw,26px);box-shadow:0 24px 65px #0007,inset 0 1px #fff1;backdrop-filter:blur(10px)}\n.toolbar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}\n.stats{display:flex;gap:8px;flex-wrap:wrap}\n.stat{min-width:76px;text-align:center;background:#151923;border:1px solid #ffffff16;border-radius:9px;padding:7px 10px}\n.stat span{display:block;font:9px system-ui,sans-serif;letter-spacing:.13em;color:var(--muted)}\n.stat strong{display:block;font:15px system-ui,sans-serif;color:var(--gold-light);margin-top:3px}\n.actions{display:flex;gap:8px;flex-wrap:wrap}\nbutton{font-family:system-ui,sans-serif;cursor:pointer}\n.action{border:1px solid #9d895c;background:linear-gradient(135deg,#514832,#2c3039);color:#f2e5c8;border-radius:8px;padding:10px 14px;font-size:11px;font-weight:650}\n.action:hover{filter:brightness(1.16)}.action.primary{background:linear-gradient(135deg,#e2c993,#a88750);color:#20232b;border-color:#f1d9a6}\n.mode-row{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:15px}\n.mode{border:1px solid #88764f;background:#171d28;color:#e7ddc8;border-radius:30px;padding:8px 15px;font-size:11px}\n.mode.active{background:#d5bb86;color:#20252c;border-color:#f0d8a7;font-weight:700}\n.status{min-height:26px;text-align:center;font:13px system-ui,sans-serif;color:#e7d9b9;margin:3px 0 13px}\n.playerline{display:flex;justify-content:center;gap:26px;flex-wrap:wrap;margin-bottom:13px}\n.player{display:flex;align-items:center;gap:8px;font:11px system-ui,sans-serif;color:#d6d2c8;opacity:.55}\n.player.active{opacity:1;color:#fff}\n.dot{width:13px;height:13px;border-radius:50%;box-shadow:inset 0 2px 3px #fff7,0 2px 6px #0007}\n.dot.red{background:var(--red)}.dot.yellow{background:var(--yellow)}\n.board-wrap{max-width:610px;margin:auto;padding:12px;border-radius:17px;background:linear-gradient(135deg,#c6a96f,#665233 38%,#e0c58f 70%,#55452b);box-shadow:0 17px 35px #0007}\n.board{display:grid;grid-template-columns:repeat(7,1fr);gap:clamp(5px,1.2vw,10px);padding:clamp(8px,1.7vw,14px);background:linear-gradient(145deg,#354e85,#1d315f);border:2px solid #18294f;border-radius:10px;box-shadow:inset 0 5px 16px #08163388}\n.slot{aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 38% 32%,#101827,#080e1c 75%);box-shadow:inset 0 4px 9px #000c,0 1px 0 #ffffff22;position:relative;overflow:hidden;cursor:pointer;transition:transform .12s}\n.slot:hover{transform:scale(1.035)}\n.disc{position:absolute;inset:5%;border-radius:50%;box-shadow:inset 0 3px 5px #ffffff70,inset 0 -5px 8px #0005,0 3px 5px #0006;animation:drop .2s ease-out}\n.disc.red{background:radial-gradient(circle at 33% 25%,#ffb0a6,#df7770 48%,#a83e43)}\n.disc.yellow{background:radial-gradient(circle at 33% 25%,#fff0ae,#e9c36f 48%,#b58336)}\n.slot.win .disc{outline:3px solid #fff3;outline-offset:-5px;filter:brightness(1.2)}\n@keyframes drop{from{transform:translateY(-35px);opacity:.5}to{transform:translateY(0);opacity:1}}\n.legend{display:flex;justify-content:center;gap:20px;margin-top:16px;font:10px system-ui,sans-serif;color:#c8c5ba}\n.legend span{display:flex;align-items:center;gap:6px}\n.tip{max-width:610px;margin:15px auto 0;text-align:center;font:11px/1.6 system-ui,sans-serif;color:#c9c5b8}\nfooter{text-align:center;color:#aaa99f;font:10px system-ui,sans-serif;letter-spacing:.18em;margin-top:20px}\n.overlay{position:fixed;inset:0;background:#080d18d9;display:none;place-items:center;padding:20px;z-index:5}\n.overlay.show{display:grid}\n.modal{max-width:380px;width:100%;padding:30px;text-align:center;border:1px solid var(--gold);border-radius:17px;background:linear-gradient(145deg,#30384b,#191e2b);box-shadow:0 25px 80px #0009}\n.modal h2{font-weight:400;color:var(--gold-light);font-size:30px;margin:0 0 8px}\n.modal p{font:13px/1.6 system-ui,sans-serif;color:#d2d0c5}\n@media(max-width:600px){body{padding:17px 9px}.shell{padding:12px}.board-wrap{padding:8px}.board{gap:5px;padding:7px}.toolbar{justify-content:center}.stats{justify-content:center}.actions{justify-content:center}.action{padding:9px 11px}.slot{min-width:0}}\n</style>\n</head>\n<body>\n<main class=\"app\">\n<header>\n <div class=\"eyebrow\">A little strategy, a little sparkle</div>\n <h1>Connect Four</h1>\n <div class=\"subtitle\">Four in a row · Make your move · Claim the crown</div>\n</header>\n<section class=\"shell\">\n <div class=\"toolbar\">\n  <div class=\"stats\">\n   <div class=\"stat\"><span>RED WINS</span><strong id=\"redWins\">0</strong></div>\n   <div class=\"stat\"><span>YELLOW WINS</span><strong id=\"yellowWins\">0</strong></div>\n   <div class=\"stat\"><span>DRAWS</span><strong id=\"draws\">0</strong></div>\n  </div>\n  <div class=\"actions\">\n   <button class=\"action\" id=\"undo\">↶ Undo</button>\n   <button class=\"action\" id=\"reset\">Reset scores</button>\n   <button class=\"action primary\" id=\"newGame\">New round</button>\n  </div>\n </div>\n <div class=\"mode-row\">\n  <button class=\"mode active\" id=\"twoPlayer\">Two players</button>\n  <button class=\"mode\" id=\"computer\">Play computer</button>\n </div>\n <div class=\"playerline\">\n  <div class=\"player active\" id=\"redPlayer\"><i class=\"dot red\"></i><span id=\"redLabel\">Player 1 · Red</span></div>\n  <div class=\"player\" id=\"yellowPlayer\"><i class=\"dot yellow\"></i><span id=\"yellowLabel\">Player 2 · Yellow</span></div>\n </div>\n <div class=\"status\" id=\"status\" aria-live=\"polite\">Red plays first. Choose a column.</div>\n <div class=\"board-wrap\"><div class=\"board\" id=\"board\" role=\"grid\" aria-label=\"Connect Four game board\"></div></div>\n <div class=\"legend\"><span><i class=\"dot red\"></i> Red</span><span><i class=\"dot yellow\"></i> Yellow</span><span>↓ Drop a disc into a column</span></div>\n <div class=\"tip\">Take turns dropping discs into the columns. Connect four horizontally, vertically, or diagonally to win. Block your opponent and plan ahead!</div>\n</section>\n<footer>GAMES · THINK AHEAD, PLAY BEAUTIFULLY</footer>\n</main>\n<div class=\"overlay\" id=\"result\">\n <div class=\"modal\"><h2 id=\"resultTitle\">A winning move!</h2><p id=\"resultText\">Four in a row. Beautifully played.</p><button class=\"action primary\" id=\"playAgain\">Play another round</button></div>\n</div>\n<script>\n(()=> {\n const ROWS=6,COLS=7;\n let grid,turn='red',mode='two',gameOver=false,history=[],scores={red:0,yellow:0,draw:0},winning=[];\n const $=id=>document.getElementById(id);\n function fresh(){grid=Array.from({length:ROWS},()=>Array(COLS).fill(null));turn='red';gameOver=false;history=[];winning=[];$('result').classList.remove('show');$('status').textContent='Red plays first. Choose a column.';render();}\n function render(){\n  const board=$('board');board.innerHTML='';\n  for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){\n   const slot=document.createElement('button');slot.type='button';slot.className='slot';slot.setAttribute('role','gridcell');slot.setAttribute('aria-label',`Row ${r+1}, column ${c+1}${grid[r][c]?', '+grid[r][c]:', empty'}`);\n   if(grid[r][c]){const disc=document.createElement('span');disc.className='disc '+grid[r][c];slot.appendChild(disc);}\n   if(winning.some(([wr,wc])=>wr===r&&wc===c))slot.classList.add('win');\n   slot.disabled=gameOver||!!grid[0][c]||(mode==='computer'&&turn==='yellow');\n   slot.addEventListener('click',()=>play(c));board.appendChild(slot);\n  }\n  $('redPlayer').classList.toggle('active',turn==='red'&&!gameOver);\n  $('yellowPlayer').classList.toggle('active',turn==='yellow'&&!gameOver);\n  $('redWins').textContent=scores.red;$('yellowWins').textContent=scores.yellow;$('draws').textContent=scores.draw;\n  $('undo').disabled=!history.length||gameOver;\n }\n function drop(col,player){\n  for(let r=ROWS-1;r>=0;r--)if(!grid[r][col]){grid[r][col]=player;return [r,col];}\n  return null;\n }\n function getWin(r,c,player){\n  const dirs=[[0,1],[1,0],[1,1],[1,-1]];\n  for(const [dr,dc] of dirs){\n   let cells=[[r,c]];\n   for(const sign of [-1,1]){\n    let rr=r+dr*sign,cc=c+dc*sign;\n    while(rr>=0&&rr<ROWS&&cc>=0&&cc<COLS&&grid[rr][cc]===player){cells.push([rr,cc]);rr+=dr*sign;cc+=dc*sign;}\n   }\n   if(cells.length>=4)return cells;\n  }\n  return [];\n }\n function play(col){\n  if(gameOver||grid[0][col]||(mode==='computer'&&turn==='yellow'))return;\n  history.push({grid:grid.map(row=>row.slice()),turn});\n  const player=turn,pos=drop(col,player),win=getWin(...pos,player);\n  if(win.length){winning=win;gameOver=true;scores[player]++;$('status').textContent=(player==='red'?'Red':'Yellow')+' connects four!';render();$('resultTitle').textContent=(player==='red'?'Red':'Yellow')+' wins!';$('resultText').textContent='Four in a row. A brilliant move.';setTimeout(()=>$('result').classList.add('show'),250);return;}\n  if(grid.every(row=>row.every(Boolean))){gameOver=true;scores.draw++;$('status').textContent='It is a draw. Well matched!';render();$('resultTitle').textContent='A perfect tie';$('resultText').textContent='Neither side gave an inch. Shall we play again?';setTimeout(()=>$('result').classList.add('show'),250);return;}\n  turn=player==='red'?'yellow':'red';$('status').textContent=(turn==='red'?'Red':'Yellow')+' to play. Choose a column.';render();\n  if(mode==='computer'&&turn==='yellow')setTimeout(computerMove,420);\n }\n function computerMove(){\n  if(gameOver||mode!=='computer'||turn!=='yellow')return;\n  const col=chooseComputerMove();\n  play(col);\n }\n function simulateWin(col,player){\n  const pos=drop(col,player);if(!pos)return false;\n  const win=getWin(...pos,player).length>0;grid[pos[0]][pos[1]]=null;return win;\n }\n function chooseComputerMove(){\n  const available=[];for(let c=0;c<COLS;c++)if(!grid[0][c])available.push(c);\n  // Win immediately when possible, otherwise block the opponent's immediate win.\n  for(const c of available)if(simulateWin(c,'yellow'))return c;\n  for(const c of available)if(simulateWin(c,'red'))return c;\n  // Prefer central columns and avoid giving away an immediate reply when possible.\n  const order=[3,2,4,1,5,0,6];\n  const safe=available.filter(c=>{\n   const p=drop(c,'yellow');let opponentCanWin=false;\n   for(let x=0;x<COLS;x++)if(!grid[0][x]&&simulateWin(x,'red')){opponentCanWin=true;break;}\n   grid[p[0]][p[1]]=null;return !opponentCanWin;\n  });\n  const choices=safe.length?safe:available;\n  return choices.sort((a,b)=>order.indexOf(a)-order.indexOf(b))[0];\n }\n $('undo').onclick=()=>{\n  if(!history.length||gameOver)return;\n  const last=history.pop();grid=last.grid;turn=last.turn;\n  if(mode==='computer'&&turn==='yellow'&&history.length){const prev=history.pop();grid=prev.grid;turn=prev.turn;}\n  $('status').textContent='Last move undone.';render();\n };\n $('newGame').onclick=fresh;$('playAgain').onclick=fresh;\n $('reset').onclick=()=>{scores={red:0,yellow:0,draw:0};fresh();};\n $('twoPlayer').onclick=()=>{mode='two';$('twoPlayer').classList.add('active');$('computer').classList.remove('active');$('yellowLabel').textContent='Player 2 · Yellow';fresh();};\n $('computer').onclick=()=>{mode='computer';$('computer').classList.add('active');$('twoPlayer').classList.remove('active');$('yellowLabel').textContent='Computer · Yellow';fresh();};\n document.addEventListener('keydown',e=>{if(e.key>='1'&&e.key<='7')play(Number(e.key)-1);if(e.key==='Escape')$('result').classList.remove('show');});\n fresh();\n})();\n</script>\n</body>\n</html>");
+(function () {
+  'use strict';
+  var NG = window.NexoraGames, el = NG.el, R = 6, C = 7;
+  var ORDER = [3, 2, 4, 1, 5, 0, 6];
+  function drop(g, c, p) { for (var r = R - 1; r >= 0; r--) { if (!g[r][c]) { g[r][c] = p; return r; } } return -1; }
+  function findWin(g) {
+    var D = [[0, 1], [1, 0], [1, 1], [1, -1]];
+    for (var r = 0; r < R; r++) { for (var c = 0; c < C; c++) {
+      var p = g[r][c]; if (!p) { continue; }
+      for (var d = 0; d < 4; d++) {
+        var cells = [[r, c]], k;
+        for (k = 1; k < 4; k++) {
+          var rr = r + D[d][0] * k, cc = c + D[d][1] * k;
+          if (rr < 0 || rr >= R || cc < 0 || cc >= C || g[rr][cc] !== p) { break; }
+          cells.push([rr, cc]);
+        }
+        if (cells.length === 4) { return { p: p, cells: cells }; }
+      }
+    } }
+    return null;
+  }
+  function scoreWindow(w, me) {
+    var m = 0, o = 0, e = 0;
+    w.forEach(function (v) { if (v === me) { m++; } else if (v) { o++; } else { e++; } });
+    if (m && o) { return 0; }
+    if (m === 3) { return 5; } if (m === 2) { return 2; }
+    if (o === 3) { return -6; } if (o === 2) { return -2; }
+    return 0;
+  }
+  function evalBoard(g, me) {
+    var s = 0, r, c;
+    for (r = 0; r < R; r++) { if (g[r][3] === me) { s += 3; } else if (g[r][3]) { s -= 3; } }
+    for (r = 0; r < R; r++) { for (c = 0; c < C; c++) {
+      if (c + 3 < C) { s += scoreWindow([g[r][c], g[r][c+1], g[r][c+2], g[r][c+3]], me); }
+      if (r + 3 < R) { s += scoreWindow([g[r][c], g[r+1][c], g[r+2][c], g[r+3][c]], me); }
+      if (r + 3 < R && c + 3 < C) { s += scoreWindow([g[r][c], g[r+1][c+1], g[r+2][c+2], g[r+3][c+3]], me); }
+      if (r + 3 < R && c - 3 >= 0) { s += scoreWindow([g[r][c], g[r+1][c-1], g[r+2][c-2], g[r+3][c-3]], me); }
+    } }
+    return s;
+  }
+  function undo(g, c) { for (var r = 0; r < R; r++) { if (g[r][c]) { g[r][c] = 0; return; } } }
+  function search(g, depth, a, b, maxing) {
+    var w = findWin(g);
+    if (w) { return w.p === 2 ? 1000 + depth : -1000 - depth; }
+    var moves = ORDER.filter(function (c) { return !g[0][c]; });
+    if (!moves.length) { return 0; }
+    if (!depth) { return evalBoard(g, 2); }
+    var best = maxing ? -9999 : 9999;
+    for (var i = 0; i < moves.length; i++) {
+      drop(g, moves[i], maxing ? 2 : 1);
+      var s = search(g, depth - 1, a, b, !maxing);
+      undo(g, moves[i]);
+      if (maxing) { if (s > best) { best = s; } if (best > a) { a = best; } } else { if (s < best) { best = s; } if (best < b) { b = best; } }
+      if (a >= b) { break; }
+    }
+    return best;
+  }
+  function cpuPick(g, level) {
+    var moves = ORDER.filter(function (c) { return !g[0][c]; });
+    if (level === 0 && Math.random() < 0.4) { return moves[NG.rand(moves.length)]; }
+    var depth = [2, 4, 6][level], best = -99999, pick = moves[0], i;
+    for (i = 0; i < moves.length; i++) {
+      drop(g, moves[i], 2);
+      var s = search(g, depth - 1, -99999, 99999, false);
+      undo(g, moves[i]);
+      if (s > best) { best = s; pick = moves[i]; }
+    }
+    return pick;
+  }
+
+  NG.register('connect4', function (root, api) {
+    var wrap = el('div', 'gwrap c4'); root.appendChild(wrap);
+    var lv = NG.levels(['Easy', 'Medium', 'Hard'], 1);
+    var score = el('div', 'gscore'), board = el('div', 'c4board');
+    wrap.appendChild(lv.el); wrap.appendChild(score); wrap.appendChild(board);
+    var g, over, busy, tally = { p: 0, c: 0, d: 0 }, timer = null, cellEls;
+    function drawScore() { score.innerHTML = '<span>You <b>' + tally.p + '</b></span><span>Draws <b>' + tally.d + '</b></span><span>Computer <b>' + tally.c + '</b></span>'; }
+    function reset() {
+      clearTimeout(timer);
+      g = []; for (var r = 0; r < R; r++) { g.push([0, 0, 0, 0, 0, 0, 0]); }
+      over = false; busy = false; board.innerHTML = ''; cellEls = [];
+      for (var c = 0; c < C; c++) {
+        var col = el('div', 'c4col'); col.setAttribute('role', 'button'); col.setAttribute('aria-label', 'Drop in column ' + (c + 1));
+        (function (c) { col.onclick = function () { play(c); }; })(c);
+        for (var rr = 0; rr < R; rr++) { var ce = el('div', 'c4cell'); col.appendChild(ce); cellEls[rr * C + c] = ce; }
+        board.appendChild(col);
+      }
+      api.status('Your turn: you are <b>red</b>. Tap a column.'); drawScore();
+    }
+    function place(c, p) {
+      var r = drop(g, c, p), i = el('i', p === 1 ? 'r' : 'y');
+      i.style.setProperty('--fall', r + 1);
+      cellEls[r * C + c].appendChild(i);
+    }
+    function check() {
+      var w = findWin(g);
+      if (w) {
+        over = true;
+        w.cells.forEach(function (x) { var i = cellEls[x[0] * C + x[1]].firstChild; if (i) { i.classList.add('w'); } });
+        if (w.p === 1) { tally.p++; api.status('<b>You win!</b> Four in a row.'); } else { tally.c++; api.status('The computer connected four. Try again!'); }
+        drawScore(); return true;
+      }
+      if (!g[0].some(function (v) { return !v; })) { over = true; tally.d++; api.status("Board full: it's a draw."); drawScore(); return true; }
+      return false;
+    }
+    function play(c) {
+      if (over || busy || g[0][c]) { return; }
+      place(c, 1);
+      if (check()) { return; }
+      busy = true; api.status('Computer is thinking\u2026');
+      timer = setTimeout(function () {
+        place(cpuPick(g, lv.get()), 2); busy = false;
+        if (!check()) { api.status('Your turn: you are <b>red</b>.'); }
+      }, 350);
+    }
+    lv.el.addEventListener('click', function () { setTimeout(reset, 0); });
+    reset();
+    return { reset: reset, destroy: function () { clearTimeout(timer); } };
+  });
+  NG._c4 = { findWin: findWin, cpuPick: cpuPick, drop: drop };
+})();

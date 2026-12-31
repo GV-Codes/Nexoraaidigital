@@ -1,1 +1,197 @@
-NexoraGames.add("crossword","<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<meta name=\"theme-color\" content=\"#171b25\">\n<title>Crossword — Daily Puzzle</title>\n<style>\n:root{--bg:#171b25;--panel:#202635;--gold:#d8bd83;--gold-light:#f2dfb6;--ink:#252b38;--paper:#f4efe4;--muted:#b8b7b2;--accent:#a9b7a0}\n*{box-sizing:border-box}\nbody{margin:0;min-height:100vh;color:#f7f1e5;font-family:Georgia,'Times New Roman',serif;background:radial-gradient(ellipse at 15% 8%,#48505b 0,transparent 35%),radial-gradient(ellipse at 85% 75%,#465045 0,transparent 32%),linear-gradient(135deg,#121620,#252b35 55%,#171b25);padding:28px 16px 48px}\nbody:before{content:\"\";position:fixed;inset:0;pointer-events:none;opacity:.12;background-image:radial-gradient(#f5e8ca 0.7px,transparent .7px);background-size:13px 13px}\n.app{width:min(1100px,100%);margin:auto;position:relative}\nheader{text-align:center;margin-bottom:24px}\n.eyebrow{font:11px system-ui,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}\nh1{font-size:clamp(32px,5vw,52px);font-weight:400;letter-spacing:.07em;margin:0;color:var(--gold-light);text-shadow:0 3px 18px #0008}\n.tagline{color:#d0cdc4;font:13px system-ui,sans-serif;letter-spacing:.08em;margin-top:9px}\n.layout{display:grid;grid-template-columns:minmax(300px,650px) minmax(260px,340px);gap:24px;align-items:start}\n.panel{background:linear-gradient(145deg,#2a3140ed,#1b202bed);border:1px solid #8e805c66;border-radius:18px;padding:20px;box-shadow:0 22px 55px #0005,inset 0 1px #fff1;backdrop-filter:blur(10px)}\n.panel-title{font:11px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.18em;color:var(--gold);margin:0 0 14px}\n.board-shell{padding:10px;border-radius:12px;background:linear-gradient(135deg,#bca477,#50442f 35%,#d4c091 70%,#51442e);box-shadow:0 12px 28px #0007}\n#grid{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:2px;background:#313847;padding:3px;border-radius:5px;aspect-ratio:1}\n.cell{position:relative;min-width:0;aspect-ratio:1;background:var(--paper);border:0;padding:0;color:var(--ink);font-family:Georgia,serif;font-weight:bold;font-size:clamp(13px,2.7vw,24px);text-transform:uppercase;display:grid;place-items:center;cursor:pointer}\n.cell.block{background:#28303e;cursor:default}\n.cell.active{background:#f4dfa8;box-shadow:inset 0 0 0 3px #b38b46}\n.cell.word{background:#e5d6b7}\n.cell.correct{background:#d8e5d2}\n.cell.wrong{background:#f0d0c9}\n.num{position:absolute;top:2px;left:3px;font:8px system-ui,sans-serif;color:#5b5549;line-height:1}\n.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}\nbutton{font:600 12px system-ui,sans-serif;cursor:pointer}\n.tool{border:1px solid #9d895c;background:linear-gradient(135deg,#4b4437,#2c3039);color:#f2e5c8;padding:10px 13px;border-radius:8px}\n.tool:hover{filter:brightness(1.2)}\n.tool.primary{background:linear-gradient(135deg,#d9bf88,#9c7c47);color:#1f2024;border-color:#f0d9a6}\n.tool:disabled{opacity:.4;cursor:not-allowed}\n.cluebox{border:1px solid #71654888;border-radius:10px;padding:13px;background:#151a23;margin-bottom:14px}\n.clue-heading{font:10px system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}\n#currentClue{font-size:17px;line-height:1.4;color:#f5eddd;min-height:48px}\n.clue-tabs{display:flex;gap:8px;margin:12px 0}\n.tab{flex:1;border:1px solid #6e674f;background:#252b35;color:#e7ddc9;padding:9px;border-radius:7px}\n.tab.selected{background:#c4aa76;color:#20232b;border-color:#e2cc9d}\n.clue-list{display:grid;gap:7px;max-height:330px;overflow:auto}\n.clue{display:flex;gap:10px;align-items:flex-start;text-align:left;border:1px solid transparent;background:#ffffff08;color:#e9e3d7;border-radius:7px;padding:9px;font:13px/1.4 system-ui,sans-serif}\n.clue:hover,.clue.selected{border-color:#bda36f;background:#c0a56d18}\n.clue strong{color:var(--gold);min-width:20px}\n.status{font:12px/1.5 system-ui,sans-serif;color:#d5d0c5;margin-top:12px;min-height:18px}\n.progress{height:6px;background:#10151d;border-radius:9px;overflow:hidden;margin-top:8px}\n#progressBar{height:100%;width:0;background:linear-gradient(90deg,#a9b7a0,#e0c68d);transition:width .2s}\nfooter{text-align:center;color:#aaa99f;font:11px system-ui,sans-serif;letter-spacing:.08em;margin-top:22px}\n@media(max-width:800px){.layout{grid-template-columns:1fr;max-width:650px;margin:auto}.panel{padding:15px}.clue-list{max-height:260px}}\n@media(max-width:390px){body{padding:20px 9px}.panel{padding:11px}.board-shell{padding:6px}.cell{font-size:clamp(11px,3.2vw,16px)}.num{font-size:7px}}\n</style>\n</head>\n<body>\n<main class=\"app\">\n<header>\n  <div class=\"eyebrow\">A little pause for the curious mind</div>\n  <h1>Crossword</h1>\n  <div class=\"tagline\">A cozy word puzzle · Take your time · Enjoy the quiet</div>\n</header>\n<div class=\"layout\">\n<section class=\"panel\">\n  <h2 class=\"panel-title\">The puzzle</h2>\n  <div class=\"board-shell\"><div id=\"grid\" aria-label=\"Crossword puzzle grid\"></div></div>\n  <div class=\"tools\">\n    <button class=\"tool primary\" id=\"check\">Check answers</button>\n    <button class=\"tool\" id=\"reveal\">Reveal letter</button>\n    <button class=\"tool\" id=\"clear\">Clear puzzle</button>\n  </div>\n  <div class=\"status\" id=\"status\" aria-live=\"polite\">Choose a numbered square or clue to begin.</div>\n  <div class=\"progress\"><div id=\"progressBar\"></div></div>\n  <div class=\"status\" id=\"score\">0 of 21 letters filled</div>\n</section>\n<aside class=\"panel\">\n  <h2 class=\"panel-title\">Clue book</h2>\n  <div class=\"cluebox\">\n    <div class=\"clue-heading\" id=\"clueDirection\">Across · Select a clue</div>\n    <div id=\"currentClue\">Tap a clue below or a numbered square on the board.</div>\n  </div>\n  <div class=\"clue-tabs\">\n    <button class=\"tab selected\" id=\"acrossTab\">Across</button>\n    <button class=\"tab\" id=\"downTab\">Down</button>\n  </div>\n  <div class=\"clue-list\" id=\"clueList\"></div>\n</aside>\n</div>\n<footer>CROSSWORD · MADE FOR A MOMENT OF CALM</footer>\n</main>\n<script>\n(() => {\n  // # = black square. Each answer is placed in the grid at its start coordinate.\n  const entries=[\n    {n:1,d:'across',r:0,c:0,a:'GARDEN',q:'A place where flowers and plants grow.'},\n    {n:2,d:'across',r:2,c:2,a:'PLANET',q:'Earth is one of these.'},\n    {n:3,d:'across',r:4,c:1,a:'COFFEE',q:'A warm morning drink.'},\n    {n:4,d:'across',r:6,c:3,a:'POET',q:'A person who writes verse.'},\n    {n:5,d:'across',r:8,c:0,a:'RIVER',q:'A natural flowing stream of water.'},\n    {n:6,d:'across',r:10,c:4,a:'STAR',q:'A bright object in the night sky.'},\n    {n:7,d:'down',r:0,c:0,a:'GRACE',q:'Elegance or a quality of kindness.'},\n    {n:8,d:'down',r:0,c:2,a:'APPLE',q:'A crisp fruit often used in pie.'},\n    {n:9,d:'down',r:0,c:4,a:'DREAM',q:'A story your mind may make while sleeping.'},\n    {n:10,d:'down',r:2,c:6,a:'NORTH',q:'The direction toward the top of most maps.'},\n    {n:11,d:'down',r:4,c:8,a:'LIGHT',q:'What a lamp gives.'},\n    {n:12,d:'down',r:6,c:10,a:'RAIN',q:'Water falling from clouds.'}\n  ];\n  const size=11, cells=Array.from({length:size},()=>Array.from({length:size},()=>({block:true,solution:'',value:'',numbers:[]})));\n  entries.forEach(e=>{for(let i=0;i<e.a.length;i++){const r=e.r+(e.d==='down'?i:0),c=e.c+(e.d==='across'?i:0);if(r>=size||c>=size)continue;const cell=cells[r][c];cell.block=false;cell.solution=e.a[i];cell.numbers.push(e.n);}});\n  // Keep only entries whose paths fit; this compact custom puzzle uses shared crossings where paths overlap.\n  const starts={};entries.forEach(e=>starts[e.r+','+e.c]=e.n);\n  let active=entries[0],direction='across';\n  const grid=document.getElementById('grid'),clueList=document.getElementById('clueList');\n  const currentClue=document.getElementById('currentClue'),clueDirection=document.getElementById('clueDirection');\n  const status=document.getElementById('status'),score=document.getElementById('score'),bar=document.getElementById('progressBar');\n  const buttons={};\n  function cellsFor(e){return Array.from({length:e.a.length},(_,i)=>({r:e.r+(e.d==='down'?i:0),c:e.c+(e.d==='across'?i:0)}));}\n  function renderGrid(){\n    grid.innerHTML='';\n    for(let r=0;r<size;r++)for(let c=0;c<size;c++){\n      const data=cells[r][c],b=document.createElement('button');b.type='button';b.className='cell'+(data.block?' block':'');\n      if(!data.block){\n        b.dataset.r=r;b.dataset.c=c;\n        if(starts[r+','+c]){const n=document.createElement('span');n.className='num';n.textContent=starts[r+','+c];b.appendChild(n);}\n        const letter=document.createElement('span');letter.textContent=data.value;b.appendChild(letter);\n        b.addEventListener('click',()=>selectCell(r,c));\n        buttons[r+','+c]=b;\n      }\n      grid.appendChild(b);\n    }\n    paint();\n  }\n  function paint(){\n    Object.entries(buttons).forEach(([k,b])=>{b.classList.remove('active','word','correct','wrong');const [r,c]=k.split(',').map(Number);b.querySelector('span:last-child').textContent=cells[r][c].value;});\n    if(!active)return;\n    const path=cellsFor(active);\n    path.forEach(({r,c})=>buttons[r+','+c]?.classList.add('word'));\n    const focus=path[0];buttons[focus.r+','+focus.c]?.classList.add('active');\n    updateStats();\n  }\n  function updateStats(){\n    const all=cells.flat().filter(x=>!x.block),filled=all.filter(x=>x.value).length;\n    score.textContent=filled+' of '+all.length+' letters filled';bar.style.width=(filled/all.length*100)+'%';\n  }\n  function choose(e){\n    active=e;direction=e.d;document.getElementById('acrossTab').classList.toggle('selected',direction==='across');document.getElementById('downTab').classList.toggle('selected',direction==='down');\n    clueDirection.textContent=e.d.toUpperCase()+' · CLUE '+e.n;currentClue.textContent=e.q;\n    renderClues();paint();\n  }\n  function renderClues(){\n    clueList.innerHTML='';\n    entries.filter(e=>e.d===direction).forEach(e=>{\n      const b=document.createElement('button');b.className='clue'+(active===e?' selected':'');b.innerHTML='<strong>'+e.n+'</strong><span>'+e.q+'</span>';b.addEventListener('click',()=>choose(e));clueList.appendChild(b);\n    });\n  }\n  function selectCell(r,c){\n    const candidates=entries.filter(e=>cellsFor(e).some(p=>p.r===r&&p.c===c));\n    let e=candidates.find(x=>x.d===direction)||candidates[0];\n    if(e)choose(e);\n    const input=buttons[r+','+c];input?.focus();\n  }\n  function setLetter(ch){\n    if(!active)return;\n    const path=cellsFor(active),first=path[0],pos=path.findIndex(p=>p.r===first.r&&p.c===first.c);\n    // Input goes into the active entry at its first empty square, or replaces its first cell after all are filled.\n    const target=path.find(p=>!cells[p.r][p.c].value)||path[0];\n    cells[target.r][target.c].value=ch.toUpperCase();paint();\n  }\n  grid.addEventListener('keydown',e=>{\n    if(!active)return;\n    if(/^[a-zA-Z]$/.test(e.key)){e.preventDefault();setLetter(e.key);return;}\n    if(e.key==='Backspace'||e.key==='Delete'){e.preventDefault();const p=cellsFor(active).find(p=>cells[p.r][p.c].value);if(p)cells[p.r][p.c].value='';paint();return;}\n    if(e.key==='ArrowRight'||e.key==='ArrowDown'){e.preventDefault();const p=cellsFor(active),idx=p.findIndex(x=>buttons[x.r+','+x.c]===document.activeElement),next=p[Math.min(p.length-1,Math.max(0,idx+1))];if(next)buttons[next.r+','+next.c].focus();}\n  });\n  document.addEventListener('keydown',e=>{\n    if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA')return;\n    if(/^[a-zA-Z]$/.test(e.key)&&document.activeElement?.classList.contains('cell')){e.preventDefault();setLetter(e.key);const p=cellsFor(active),filled=p.findIndex(x=>!cells[x.r][x.c].value);if(filled>=0)buttons[p[filled].r+','+p[filled].c].focus();}\n  });\n  document.getElementById('acrossTab').addEventListener('click',()=>{direction='across';const e=entries.find(x=>x.d===direction);if(e)choose(e);});\n  document.getElementById('downTab').addEventListener('click',()=>{direction='down';const e=entries.find(x=>x.d===direction);if(e)choose(e);});\n  document.getElementById('check').addEventListener('click',()=>{\n    let correct=0,filled=0;\n    cells.flat().filter(x=>!x.block).forEach(x=>{if(x.value){filled++;if(x.value===x.solution)correct++;}});\n    if(filled===0){status.textContent='Fill in a few letters first, then check your work.';return;}\n    status.textContent=correct+' of '+filled+' entered letters are correct.'+(correct===21?' Perfect! Puzzle complete.':' Keep going — you can do it.');\n    cells.flat().forEach(x=>{if(!x.block)x.mark=x.value?(x.value===x.solution?'correct':'wrong'):'';});\n    Object.entries(buttons).forEach(([k,b])=>{const [r,c]=k.split(',').map(Number),x=cells[r][c];b.classList.toggle('correct',x.mark==='correct');b.classList.toggle('wrong',x.mark==='wrong');});\n  });\n  document.getElementById('reveal').addEventListener('click',()=>{\n    if(!active)return;const p=cellsFor(active).find(x=>cells[x.r][x.c].value!==cells[x.r][x.c].solution)||cellsFor(active)[0];\n    cells[p.r][p.c].value=cells[p.r][p.c].solution;paint();status.textContent='One letter revealed. Keep solving!';\n  });\n  document.getElementById('clear').addEventListener('click',()=>{cells.flat().forEach(x=>{if(!x.block){x.value='';x.mark='';}});status.textContent='Puzzle cleared. A fresh start!';paint();});\n  renderGrid();choose(entries[0]);\n})();\n</script>\n</body>\n</html>");
+(function () {
+  'use strict';
+  var NG = window.NexoraGames, el = NG.el;
+  var BANK = [
+    ['ROBOT', 'Machine that follows instructions'], ['CODE', 'What programmers write'], ['DATA', 'Facts and numbers a computer stores'],
+    ['PROMPT', 'What you type to ask an AI'], ['LEARN', 'What an AI does from lots of examples'], ['MODEL', 'The trained "brain" of an AI'],
+    ['PIXEL', 'One tiny dot on a screen'], ['MOUSE', 'You click it; cats chase it'], ['SCREEN', 'Where a computer shows pictures'],
+    ['EMAIL', 'Electronic letter'], ['CLOUD', 'Online storage (and rain maker)'], ['RAIN', 'Falls from clouds'],
+    ['COFFEE', 'Warm morning drink'], ['PUPPY', 'Baby dog'], ['BALL', 'A puppy loves chasing it'], ['MUSIC', 'Songs and melodies'],
+    ['CHESS', 'Game with kings and queens'], ['PUZZLE', 'Brain teaser'], ['GAME', 'Something fun to play'], ['SEASON', 'Spring, summer, autumn or winter'],
+    ['WINTER', 'Snowy season'], ['SPRING', 'Season of cherry blossoms'], ['SUNSET', 'Orange sky in the evening'], ['NIGHT', 'When the stars come out'],
+    ['STAR', 'Twinkles in the night sky'], ['MOON', 'Shines at night'], ['BOOK', 'You read it'], ['BLOG', 'Website made of posts'],
+    ['ROOM', 'Space inside a house'], ['LAMP', 'Gives light'], ['TREE', 'Has leaves and a trunk'], ['FLOWER', 'Colorful part of a plant'],
+    ['CHAT', 'Talk with a friend or a bot'], ['SMART', 'Clever'], ['IDEA', 'A bright thought'], ['LOGIC', 'Careful reasoning'],
+    ['BYTE', 'Eight bits'], ['KEY', 'Press it on a keyboard'], ['WIFI', 'Wireless internet'], ['PHONE', 'You call people with it'],
+    ['SOUND', 'What your ears hear'], ['RIVER', 'Flowing water'], ['SNOW', 'White flakes in winter'], ['LEAF', 'Falls from a tree in autumn'],
+    ['AUTUMN', 'Season when leaves fall'], ['SUMMER', 'Hottest season'], ['PLANT', 'Grows in a pot'], ['STORM', 'Thunder and lightning'],
+    ['MAP', 'Shows where places are'], ['PAINT', 'Artists use it with a brush'], ['TEA', 'Hot leafy drink'], ['SLEEP', 'What you do at night']
+  ];
+  var N = 13;
+  function build() {
+    var best = null;
+    for (var attempt = 0; attempt < 70; attempt++) {
+      var pool = NG.shuffle(BANK.slice()).slice(0, 26), grid = [], placed = [], i, r;
+      for (r = 0; r < N; r++) { grid.push(new Array(N).fill('')); }
+      pool.sort(function (a, b) { return b[0].length - a[0].length + (Math.random() - 0.5) * 3; });
+      var first = pool.shift();
+      put(first, 6, Math.floor((N - first[0].length) / 2), 0);
+      for (i = 0; i < pool.length; i++) {
+        var cands = [], w = pool[i][0];
+        for (r = 0; r < N; r++) { for (var c = 0; c < N; c++) {
+          if (!grid[r][c]) { continue; }
+          for (var k = 0; k < w.length; k++) {
+            if (w[k] !== grid[r][c]) { continue; }
+            [0, 1].forEach(function (d) {
+              var sr = d ? r - k : r, sc = d ? c : c - k;
+              if (fits(w, sr, sc, d)) { cands.push([sr, sc, d]); }
+            });
+          }
+        } }
+        if (cands.length) { var pick = cands[NG.rand(cands.length)]; put(pool[i], pick[0], pick[1], pick[2]); }
+        if (placed.length >= 11) { break; }
+      }
+      var score = placed.length * 10 - bbox(grid).area / 6;
+      if (placed.length >= 7 && (!best || score > best.score)) { best = { score: score, grid: grid, placed: placed }; }
+      if (best && best.placed.length >= 10 && attempt > 25) { break; }
+    }
+    if (!best) { return build(); }
+    return finish(best);
+    function put(entry, r0, c0, d) {
+      for (var k = 0; k < entry[0].length; k++) { grid[d ? r0 + k : r0][d ? c0 : c0 + k] = entry[0][k]; }
+      placed.push({ w: entry[0], c: entry[1], r: r0, col: c0, d: d });
+    }
+    function fits(w, r0, c0, d) {
+      var dr = d ? 1 : 0, dc = d ? 0 : 1, er = r0 + dr * w.length, ec = c0 + dc * w.length, overlap = 0, k;
+      if (r0 < 0 || c0 < 0 || er - dr >= N || ec - dc >= N) { return false; }
+      if (r0 - dr >= 0 && c0 - dc >= 0 && grid[r0 - dr][c0 - dc]) { return false; }
+      if (er < N && ec < N && grid[er][ec]) { return false; }
+      for (k = 0; k < w.length; k++) {
+        var rr = r0 + dr * k, cc = c0 + dc * k, g = grid[rr][cc];
+        if (g) { if (g !== w[k]) { return false; } overlap++; continue; }
+        var ar = rr + dc, ac = cc + dr, br = rr - dc, bc = cc - dr;
+        if ((ar < N && ac < N && grid[ar][ac]) || (br >= 0 && bc >= 0 && grid[br][bc])) { return false; }
+      }
+      return overlap > 0 && overlap < w.length;
+    }
+  }
+  function bbox(g) {
+    var r0 = N, r1 = -1, c0 = N, c1 = -1;
+    for (var r = 0; r < N; r++) { for (var c = 0; c < N; c++) { if (g[r][c]) { r0 = Math.min(r0, r); r1 = Math.max(r1, r); c0 = Math.min(c0, c); c1 = Math.max(c1, c); } } }
+    return { r0: r0, r1: r1, c0: c0, c1: c1, rows: r1 - r0 + 1, cols: c1 - c0 + 1, area: (r1 - r0 + 1) * (c1 - c0 + 1) };
+  }
+  function finish(b) {
+    var bb = bbox(b.grid), words = b.placed.map(function (p) { return { w: p.w, c: p.c, r: p.r - bb.r0, col: p.col - bb.c0, d: p.d }; });
+    var cells = []; for (var r = 0; r < bb.rows; r++) { cells.push(new Array(bb.cols).fill(null)); }
+    var num = {}, n = 0;
+    words.sort(function (a, b2) { return a.r - b2.r || a.col - b2.col; });
+    words.forEach(function (w) {
+      var key = w.r + ',' + w.col; if (!num[key]) { num[key] = ++n; } w.n = num[key];
+      for (var k = 0; k < w.w.length; k++) {
+        var rr = w.d ? w.r + k : w.r, cc = w.d ? w.col : w.col + k;
+        cells[rr][cc] = cells[rr][cc] || { ans: w.w[k], a: -1, d: -1 };
+        cells[rr][cc][w.d ? 'd' : 'a'] = words.indexOf(w);
+      }
+    });
+    return { rows: bb.rows, cols: bb.cols, cells: cells, words: words, num: num };
+  }
+
+  NG.register('crossword', function (root, api) {
+    var wrap = el('div', 'gwrap xw'); root.appendChild(wrap);
+    var gridEl = el('div', 'xwgrid'), clueEl = el('div', 'xclue'), list = el('div', 'xlist'), bar = el('div', 'gbar');
+    var inp = el('input', 'xin'); inp.type = 'text'; inp.setAttribute('autocapitalize', 'characters'); inp.setAttribute('autocomplete', 'off'); inp.setAttribute('aria-label', 'Type a letter');
+    var bCheck = el('button', 'gbtn', 'Check'), bLetter = el('button', 'gbtn', 'Reveal letter'), bWord = el('button', 'gbtn', 'Reveal word');
+    [bCheck, bLetter, bWord].forEach(function (b) { b.type = 'button'; bar.appendChild(b); });
+    wrap.appendChild(bar); wrap.appendChild(gridEl); wrap.appendChild(clueEl); wrap.appendChild(list); wrap.appendChild(inp);
+    var P, val, sel, dir, els, won, marks;
+    function reset() {
+      P = build(); won = false; marks = {};
+      val = P.cells.map(function (row) { return row.map(function () { return ''; }); });
+      gridEl.innerHTML = ''; els = [];
+      var availH = Math.max(120, root.clientHeight - 230), availW = root.clientWidth * 0.94;
+      var cs = Math.max(20, Math.min(46, Math.floor(Math.min(availW / P.cols, availH / P.rows))));
+      gridEl.style.gridTemplateColumns = 'repeat(' + P.cols + ',' + cs + 'px)';
+      gridEl.style.gridAutoRows = cs + 'px';
+      for (var r = 0; r < P.rows; r++) {
+        els.push([]);
+        for (var c = 0; c < P.cols; c++) {
+          var d = P.cells[r][c], ce = el('div', d ? 'xc o' : 'xc');
+          if (d) {
+            (function (r, c) { ce.onclick = function () { pick(r, c); }; })(r, c);
+            var nn = P.num[r + ',' + c]; if (nn) { ce.appendChild(el('span', 'n', nn)); }
+          }
+          els[r].push(ce); gridEl.appendChild(ce);
+        }
+      }
+      var A = '<div><h4>Across</h4>', D = '<div><h4>Down</h4>';
+      P.words.forEach(function (w, i) { var h = '<p data-i="' + i + '"><b>' + w.n + '.</b> ' + w.c + ' (' + w.w.length + ')</p>'; if (w.d) { D += h; } else { A += h; } });
+      list.innerHTML = A + '</div>' + D + '</div>';
+      Array.prototype.forEach.call(list.querySelectorAll('p'), function (p) {
+        p.onclick = function () { var w = P.words[+p.getAttribute('data-i')]; dir = w.d ? 'd' : 'a'; sel = [w.r, w.col]; paint(); focusIn(); };
+      });
+      var f = P.words[0]; sel = [f.r, f.col]; dir = f.d ? 'd' : 'a'; paint();
+    }
+    function wordAt(r, c, d) { var cell = P.cells[r][c]; return cell && cell[d] >= 0 ? cell[d] : -1; }
+    function focusIn() { try { inp.focus({ preventScroll: true }); } catch (e) { inp.focus(); } }
+    function pick(r, c) {
+      var same = sel && sel[0] === r && sel[1] === c;
+      if (same) { var other = dir === 'a' ? 'd' : 'a'; if (wordAt(r, c, other) >= 0) { dir = other; } }
+      else if (wordAt(r, c, dir) < 0) { dir = dir === 'a' ? 'd' : 'a'; }
+      sel = [r, c]; paint(); focusIn();
+    }
+    function paint() {
+      var wi = wordAt(sel[0], sel[1], dir), w = P.words[wi];
+      for (var r = 0; r < P.rows; r++) { for (var c = 0; c < P.cols; c++) {
+        var d = P.cells[r][c]; if (!d) { continue; }
+        var cl = 'xc o', ce = els[r][c];
+        if (w) { var inW = w.d ? (c === w.col && r >= w.r && r < w.r + w.w.length) : (r === w.r && c >= w.col && c < w.col + w.w.length); if (inW) { cl += ' w'; } }
+        if (r === sel[0] && c === sel[1]) { cl += ' s'; }
+        if (marks[r + ',' + c]) { cl += ' ' + marks[r + ',' + c]; }
+        ce.className = cl;
+        var t = ce.querySelector('.n'); ce.textContent = val[r][c]; if (t) { ce.insertBefore(t, ce.firstChild); }
+      } }
+      if (w) { clueEl.innerHTML = '<b>' + w.n + (w.d ? ' Down' : ' Across') + '</b> \u00B7 ' + w.c + ' (' + w.w.length + ' letters)'; }
+      Array.prototype.forEach.call(list.querySelectorAll('p'), function (p) {
+        var i = +p.getAttribute('data-i'), ww = P.words[i], full = true;
+        for (var k = 0; k < ww.w.length; k++) { if (val[ww.d ? ww.r + k : ww.r][ww.d ? ww.col : ww.col + k] !== ww.w[k]) { full = false; } }
+        p.className = (i === wi ? 'on ' : '') + (full ? 'done' : '');
+      });
+      if (!won) { api.status('Fill in the words. Tap a square, then type.'); }
+    }
+    function step(d) {
+      var r = sel[0] + (dir === 'd' ? d : 0), c = sel[1] + (dir === 'a' ? d : 0);
+      if (r >= 0 && c >= 0 && r < P.rows && c < P.cols && P.cells[r][c]) { sel = [r, c]; }
+    }
+    function checkWin() {
+      for (var r = 0; r < P.rows; r++) { for (var c = 0; c < P.cols; c++) { if (P.cells[r][c] && val[r][c] !== P.cells[r][c].ans) { return; } } }
+      won = true; api.status('<b>Puzzle solved!</b> Press New game for another.');
+    }
+    function type(ch) {
+      if (won) { return; }
+      val[sel[0]][sel[1]] = ch; delete marks[sel[0] + ',' + sel[1]]; step(1); paint(); checkWin();
+    }
+    inp.addEventListener('input', function () {
+      var v = inp.value.replace(/[^a-zA-Z]/g, ''); inp.value = '';
+      if (v) { type(v.slice(-1).toUpperCase()); }
+    });
+    inp.addEventListener('keydown', function (e) {
+      var k = e.key;
+      if (k === 'Backspace') { if (!val[sel[0]][sel[1]]) { step(-1); } val[sel[0]][sel[1]] = ''; delete marks[sel[0] + ',' + sel[1]]; paint(); }
+      else if (k === 'ArrowRight') { dir = 'a'; step(1); paint(); } else if (k === 'ArrowLeft') { dir = 'a'; step(-1); paint(); }
+      else if (k === 'ArrowDown') { dir = 'd'; step(1); paint(); } else if (k === 'ArrowUp') { dir = 'd'; step(-1); paint(); }
+      else if (k === 'Tab' || k === 'Enter') {
+        var wi = wordAt(sel[0], sel[1], dir), nxt = P.words[(wi + (e.shiftKey ? P.words.length - 1 : 1)) % P.words.length];
+        dir = nxt.d ? 'd' : 'a'; sel = [nxt.r, nxt.col]; paint();
+      } else { return; }
+      e.preventDefault();
+    });
+    bCheck.onclick = function () {
+      var bad = 0;
+      for (var r = 0; r < P.rows; r++) { for (var c = 0; c < P.cols; c++) {
+        if (!P.cells[r][c] || !val[r][c]) { continue; }
+        if (val[r][c] === P.cells[r][c].ans) { marks[r + ',' + c] = 'ok'; } else { marks[r + ',' + c] = 'bad'; bad++; }
+      } }
+      paint(); api.status(bad ? bad + ' letter' + (bad > 1 ? 's are' : ' is') + ' wrong (red)' : 'All the letters so far are right!');
+    };
+    bLetter.onclick = function () { if (won) { return; } val[sel[0]][sel[1]] = P.cells[sel[0]][sel[1]].ans; step(1); paint(); checkWin(); };
+    bWord.onclick = function () {
+      if (won) { return; }
+      var w = P.words[wordAt(sel[0], sel[1], dir)];
+      for (var k = 0; k < w.w.length; k++) { val[w.d ? w.r + k : w.r][w.d ? w.col : w.col + k] = w.w[k]; }
+      paint(); checkWin();
+    };
+    reset();
+    return { reset: reset, destroy: function () { } };
+  });
+  NG._cross = { build: build };
+})();
